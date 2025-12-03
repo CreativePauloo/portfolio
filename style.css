@@ -1,0 +1,106 @@
+/* Base Styles */
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar for dark theme (optional but nice) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 188, 212, 0.5);
+    border-radius: 4px;
+}
+
+/* --- Custom Gradient Button --- */
+.btn-primary {
+    background-image: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: all 0.3s ease;
+}
+.btn-primary:hover {
+    box-shadow: var(--glow);
+    transform: translateY(-2px);
+}
+
+/* --- Hero Section Background (Simulating the Abstract Drawing) --- */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    padding-top: 6rem; /* Space for fixed navbar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Base dark background with a subtle linear structure */
+    background-color: #111122; 
+    background-image: 
+        /* Subtle diagonal lines (the 'drawing' effect) */
+        linear-gradient(45deg, rgba(0, 188, 212, 0.05) 25%, transparent 25%, transparent 75%, rgba(0, 188, 212, 0.05) 75%, rgba(0, 188, 212, 0.05)),
+        linear-gradient(-45deg, rgba(255, 0, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 0, 255, 0.05) 75%, rgba(255, 0, 255, 0.05));
+    background-size: 40px 40px;
+}
+
+/* Overlay to darken and center the focus on the text */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(26, 26, 46, 0.1) 0%, var(--dark-bg) 85%);
+    z-index: 1;
+}
+
+/* --- Navbar Styles --- */
+.navbar {
+    background-color: rgba(26, 26, 46, 0.98); /* Near opaque for readability */
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+}
+
+.nav-link.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Navigation Link Underline Effect */
+.nav-link.active::after {
+    width: 100%;
+    left: 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    right: 0;
+    background-image: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+/* --- Text Gradients --- */
+.text-gradient {
+    background-image: linear-gradient(45deg, var(--primary), var(--secondary));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- Progress Bar Styles (to use custom colors) --- */
+.progress-bar-fill {
+    background-image: linear-gradient(90deg, var(--primary), var(--secondary));
+    box-shadow: 0 0 5px rgba(0, 188, 212, 0.7);
+}
